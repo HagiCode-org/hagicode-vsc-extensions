@@ -44,7 +44,7 @@ scripts/install-local.sh hagicode     # one extension, by folder name
 - `release-draft.yml` only drafts the release. Publishing the draft is a manual step, and it creates the `vX.Y.Z` tag that starts `publish.yml`. The workflow never publishes a release itself.
 - Both publish paths use `vsce` with `--oidc` (trusted publishing), so no Marketplace token is stored in the repository.
 - Keep the file name `publish.yml`. The header comment says the Marketplace trusted-publishing policy depends on it.
-- The workflows run Node.js 24. `VSCE_SPEC` is pinned in both the workflow and the local script.
+- `publish.yml` runs Node.js 24; `release-draft.yml` sets up no Node.js. `VSCE_SPEC` is pinned in both the workflow and the local script.
 
 ## Conventions
 
