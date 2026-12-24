@@ -55,6 +55,12 @@ scripts/install-local.sh hagicode     # one extension, by folder name
 - Keep the dashboard URL check in `getDashboardUri`. Non-HTTP(S) values must still produce the error message.
 - Feature requests and problem reports go to this repository's Issues, as the root `README.md` says.
 
+## Git Workflow
+
+- This repository uses the `local-hub-source` form (`metadata.workflow` in the MonoSpecs manifest). `origin` is the local NAS Gitea hub; `github` is the public GitHub repository.
+- Commit on `main` and run `git push origin main`. Do not push to the `github` remote yourself, and do not force-push.
+- `.gitea/workflows/sync-main.yml` fast-forwards GitHub's `main` to the hub's `main` on push and every 30 minutes. It fails instead of overwriting when GitHub's `main` has diverged, so do not commit only on GitHub.
+
 ## References
 
 - `README.md`: repository overview and development steps.
